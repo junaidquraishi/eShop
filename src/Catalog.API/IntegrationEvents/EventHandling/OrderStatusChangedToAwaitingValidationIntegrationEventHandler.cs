@@ -17,7 +17,7 @@ public class OrderStatusChangedToAwaitingValidationIntegrationEventHandler(
             var catalogItem = catalogContext.CatalogItems.Find(orderStockItem.ProductId);
             if (catalogItem is not null)
             {
-                var hasStock = catalogItem.AvailableStock > orderStockItem.Units;
+                var hasStock = catalogItem.AvailableStock >= orderStockItem.Units;
                 var confirmedOrderStockItem = new ConfirmedOrderStockItem(catalogItem.Id, hasStock);
 
                 confirmedOrderStockItems.Add(confirmedOrderStockItem);
